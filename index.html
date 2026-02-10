@@ -1,135 +1,93 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hacking Love System...</title>
-    <style>
-        body {
-            background-color: #050505;
-            color: #00ff41; /* Verde neón */
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            overflow: hidden;
-        }
+<meta charset="UTF-8">
+<title>San Valentín</title>
 
-        #terminal {
-            width: 85%;
-            max-width: 500px;
-            background: rgba(0, 0, 0, 0.95);
-            border: 1px solid #ff0055;
-            padding: 25px;
-            box-shadow: 0 0 30px rgba(255, 0, 85, 0.4);
-            border-radius: 15px;
-            position: relative;
-        }
+<style>
+    body {
+        background: #ffb3c6;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 70px;
+    }
 
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            background: #00ff41;
-            margin-left: 5px;
-            animation: blink 0.8s infinite;
-        }
+    .card {
+        background: white;
+        width: 300px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 0 15px #ff8fb1;
+    }
 
-        @keyframes blink { 50% { opacity: 0; } }
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+    }
 
-        .highlight { color: #ff0055; text-shadow: 0 0 10px #ff0055; }
-        
-        #final-content {
-            display: none;
-            text-align: center;
-            margin-top: 25px;
-            animation: zoomIn 0.8s ease-out;
-        }
+    #si {
+        background: black;
+        color: white;
+    }
 
-        @keyframes zoomIn {
-            from { transform: scale(0.3); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
+    #no {
+        background: #ffe6ec;
+        color: black;
+    }
+</style>
 
-        .heart-pixel {
-            position: absolute;
-            color: #ff0055;
-            font-size: 18px;
-            z-index: -1;
-            animation: floatUp 4s linear infinite;
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            50% { opacity: 0.8; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-        }
-
-        img {
-            max-width: 200px;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 10px rgba(255, 0, 85, 0.5));
-        }
-    </style>
 </head>
+
 <body>
 
-    <div id="terminal">
-        <div id="typewriter"></div><span class="cursor"></span>
-        
-        <div id="final-content">
-            <img src="https://img.freepik.com/vector-premium/arbol-forma-corazon-hojas-rojas-aisladas-sobre-fondo-blanco_717441-35.jpg?w=200" alt="Árbol de Amor">
-            <h2 class="highlight">ACCESO TOTAL CONCEDIDO</h2>
-            <p style="color: white; font-size: 1.1rem;">Has hackeado mi sistema operativo favorito:</p>
-            <h1 style="color: #ff0055; letter-spacing: 3px; font-weight: bold;">MI CORAZÓN</h1>
-        </div>
-    </div>
+<div class="card">
+    <h2>Oye tú ❤️</h2>
+    <p>Jordy tiene una pregunta…</p>
 
-    <script>
-        // Texto que se escribe solo
-        const text = `> root@corazon:~# iniciando_hackeo...
-> Saltando firewalls de timidez... [OK]
-> Buscando base de datos de amor...
-> Error: Capacidad máxima superada.
-> Corrigiendo...
-> .Configuracion_Amor {
-    prioridad: "Tú";
-    duracion: "Eterna";
-    sentimiento: "Te amo con todo mi ser";
-}`;
+    <h3 id="pregunta">¿Quieres ser mi San Valentín?</h3>
 
-        const speed = 60;
-        let i = 0;
+    <button id="si">Sí 💖</button>
+    <button id="no">No</button>
+</div>
 
-        function typeWriter() {
-            if (i < text.length) {
-                document.getElementById("typewriter").innerHTML += text.charAt(i).replace(/\n/g, '<br>');
-                i++;
-                setTimeout(typeWriter, speed);
-            } else {
-                document.querySelector(".cursor").style.display = "none";
-                setTimeout(() => {
-                    document.getElementById("final-content").style.display = "block";
-                }, 800);
-            }
-        }
+<script>
 
-        // Corazones de fondo
-        setInterval(() => {
-            const h = document.createElement('div');
-            h.classList.add('heart-pixel');
-            h.innerHTML = '❤';
-            h.style.left = Math.random() * 100 + 'vw';
-            h.style.animationDuration = (Math.random() * 2 + 3) + 's';
-            document.body.appendChild(h);
-            setTimeout(() => h.remove(), 4000);
-        }, 300);
+let contadorNo = 0;
 
-        // Iniciar efecto
-        window.onload = typeWriter;
-    </script>
+document.getElementById("si").onclick = function() {
+    alert("¡Sabía que dirías que sí! ❤️");
+};
+
+document.getElementById("no").onclick = function() {
+
+    contadorNo++;
+
+    if (contadorNo === 1) {
+        document.getElementById("no").textContent = "Pequeño no";
+        document.getElementById("si").textContent = "Gran sí 💖";
+    }
+    else if (contadorNo === 2) {
+        document.getElementById("pregunta").textContent = "Pfff… di que síii";
+    }
+    else if (contadorNo === 3) {
+
+        // mover el botón sí al lugar del no
+        let si = document.getElementById("si");
+        let no = document.getElementById("no");
+
+        no.style.display = "none";
+        si.textContent = "Dale, sí";
+
+        document.getElementById("pregunta").textContent = "Oye… ¿un sí?";
+    }
+}
+
+</script>
+
 </body>
 </html>
